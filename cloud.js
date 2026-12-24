@@ -85,6 +85,12 @@ export async function openFarm(key,apply){
   dlg.querySelector('p').textContent='Signed in as '+email+'. Only import classes that belong to this account. The original browser copy will stay on this device.'
   const [use,empty,out]=dlg.querySelectorAll('button')
   use.hidden=!canImport;out.onclick=logout
+  if(canImport){
+   const backup=document.createElement('button')
+   backup.textContent='Download a backup first'
+   backup.onclick=()=>download(legacy)
+   dlg.insertBefore(backup,empty)
+  }
   raw=await new Promise(resolve=>{
    use.onclick=()=>{localStorage.setItem(ownership,id);localStorage.setItem(prefix+'original',legacy);resolve(legacy)}
    empty.onclick=()=>resolve(JSON.stringify({g:0,classes:[{name:'My class',sel:0,students:[]}]}))

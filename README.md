@@ -21,7 +21,7 @@ Edit CARE at the top of farm.js to set the cost and growth XP for watering and f
 
 ## Data and teacher accounts
 
-Without cloud configuration the app uses the original pixelGarden3 browser storage. Export a backup from Farm settings on the original domain and profile before migration. Keep backups private.
+Production at https://pixel-farm-pi.vercel.app uses Farm point through a hostname-scoped public key. Without cloud configuration other hosts use the original pixelGarden3 browser storage. Export a backup from Farm settings on the original domain and profile before migration. Keep backups private.
 
 ### Enable cloud mode
 

@@ -15,3 +15,5 @@ tween.js
 dist/
 .vercel/
 !vercel.json
+supabase/.temp/
+supabase/config.*
