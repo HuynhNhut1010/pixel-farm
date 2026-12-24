@@ -1,0 +1,14 @@
+node_modules/
+.env*
+*.tmp
+*.png
+*.cjs
+*.json
+!package.json
+!package-lock.json
+app.js
+world.js
+tween.js
+*.db
+*.sqlite*
+*.log

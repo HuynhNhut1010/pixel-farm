@@ -1,0 +1,19 @@
+#rewards{position:fixed;right:24px;top:88px;background:linear-gradient(#fff27d,#ffb132);padding:10px 15px}
+.balance{float:right}
+.cropSelect,textarea{width:100%;margin:4px 0 14px}
+textarea{display:block;font:inherit;line-height:1.45;border:2px solid #743e1c;border-radius:12px;padding:10px;color:inherit;resize:vertical}
+.wheelFrame{width:min(285px,65vw,37dvh);aspect-ratio:1;position:relative;margin:13px auto;display:grid;place-items:center}
+.disc{position:absolute;inset:0;border:7px solid #88451d;outline:4px solid #ffbc29;border-radius:50%;box-shadow:0 7px #b4632c}
+.wheelFrame:after{content:'';position:absolute;top:-15px;border-top:28px solid #d33122;border-inline:12px solid transparent;filter:drop-shadow(0 2px 1px #693218)}
+.hub{position:relative;display:grid;place-items:center;width:17%;aspect-ratio:1;border-radius:50%;background:#ffcf37;color:#873b1b;font-size:23px;border:4px solid #994c1c}
+.slice{position:absolute;left:50%;top:50%;width:48%;height:0;transform-origin:left;display:flex;align-items:center;padding-left:10%;text-align:center;font:bold clamp(10px,1.8vh,14px) Arial}
+.slice span{width:100%;transform:rotate(var(--flip,0deg));overflow-wrap:anywhere}
+.prize{text-align:center;padding:6px 0 12px;overflow-wrap:anywhere}
+dialog{max-height:94dvh;overflow-wrap:anywhere}
+dialog:has(.wheelFrame) section>button{text-align:center}
+@media(max-width:850px){#rewards{top:68px;right:10px;padding:7px 10px}}
+
+.lavender::before{content:"";display:inline-block;width:1.35em;height:1.35em;margin-right:.24em;vertical-align:-.28em;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%2335704c%22%20d%3D%22M11%2023V9h2v14zM5%209h2v4h2v3h2v4H9v-3H7v-3H5zM19%209h-2v4h-2v3h-2v4h2v-3h2v-3h2z%22/%3E%3Cpath%20fill%3D%22%2365ad50%22%20d%3D%22M2%2015h4v2h2v2h3v3H7v-2H4v-2H2zM22%2015h-4v2h-2v2h-3v3h4v-2h3v-2h2z%22/%3E%3Cg%20id%3D%22bud%22%3E%3Cpath%20fill%3D%22%2355268d%22%20d%3D%22M11%200h2v2h1v2h1v6h-2v2h-2v-2H9V4h1V2h1z%22/%3E%3Cpath%20fill%3D%22%239953ee%22%20d%3D%22M11%201h2v3h-2zM10%205h4v2h-4zM10%208h3v2h-3z%22/%3E%3Cpath%20fill%3D%22%23dab1ff%22%20d%3D%22M11%201h1v2h-1zM10%205h2v1h-2z%22/%3E%3C/g%3E%3Cuse%20href%3D%22%23bud%22%20transform%3D%22translate%28-7%204%29%20rotate%28-16%2012%206%29%20scale%281%20.84%29%22/%3E%3Cuse%20href%3D%22%23bud%22%20transform%3D%22translate%287%204%29%20rotate%2816%2012%206%29%20scale%281%20.84%29%22/%3E%3C/svg%3E")} .tag.lavender::before{position:static}.lavender:disabled{opacity:.85}
+#storm{position:fixed;right:24px;top:147px;background:#465384;color:white;border-color:#25304c;box-shadow:0 4px #25304c;padding:9px 14px}
+@media(max-width:850px){#storm{right:10px;top:119px;padding:7px 9px}}
+@media(max-height:520px){#storm{right:145px;top:70px}}
