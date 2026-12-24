@@ -12,3 +12,6 @@ tween.js
 *.db
 *.sqlite*
 *.log
+dist/
+.vercel/
+!vercel.json
