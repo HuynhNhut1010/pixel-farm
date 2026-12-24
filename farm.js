@@ -7,7 +7,9 @@ import {sound,volume} from './sound.js'
 import {plant,scale,effect,perform,storm} from './field.js'
 lucide.createIcons()
 const $=s=>document.querySelector(s),on=(id,f)=>$('#'+id).onclick=f,key='pixelGarden3',levels=[0,5,15,30,50,75,105,140,180,230,290,360,440,530,630],lv=p=>levels.filter(n=>p>=n).length
-let data=JSON.parse(localStorage.getItem(key)||'null')||{g:0,classes:[{name:'Class 5A • Demo',sel:5,students:['Minh Anh','Gia Bảo','Khánh Linh','Đức Huy','Ngọc Hà','Tuấn Kiệt','An Nhiên','Hoàng Nam'].map((name,i)=>({name,points:[120,250,48,165,70,315,95,200][i]}))}]}
+import {openFarm} from './cloud.js'
+const storage=await openFarm(key, snapshot=>{data=JSON.parse(snapshot);render()})
+let data=JSON.parse(storage.read()||'null')||{g:0,classes:[{name:'Class 5A • Demo',sel:5,students:['Minh Anh','Gia Bảo','Khánh Linh','Đức Huy','Ngọc Hà','Tuấn Kiệt','An Nhiên','Hoàng Nam'].map((name,i)=>({name,points:[120,250,48,165,70,315,95,200][i]}))}]}
 const legacyLabels={"Oải hương": "Lavender", "Táo": "Apple", "Cam": "Orange", "Đào": "Peach", "Hướng dương": "Sunflower", "Tưới nước": "Water", "Bón phân": "Fertilize", "Mua đất": "Buy land", "Mua": "Buy", "Gieo": "Plant", "Thu hoạch": "Harvest", "Giáo viên thưởng": "Teacher award", "Bão · −5 tăng trưởng mỗi cây": "Storm · −5 XP per plant", "Đổi": "Exchange", "lấy hạt": "for a seed of", "quả": "fruit", "bông": "flower", "Kẹo dẻo": "Gummies", "Bánh quy": "Cookies", "Kẹo mút": "Lollipop", "Bánh gạo": "Rice crackers", "Sô-cô-la": "Chocolate"}
 for(const cls of data.classes){
  if(cls.name==="Lớp 5A • Mẫu")cls.name="Class 5A • Demo"
@@ -57,7 +59,7 @@ function historyLabel(label){
 }
 function render(){
 dialog.close();c=data.classes[data.g];c.rules??=rules();c.students.forEach(init);s=c.students[c.sel];f=s?.farm;plot=f?.plots[f.at]
-try{localStorage.setItem(key,JSON.stringify(data))}catch{alert('Save failed. Please export a backup.')}
+try{storage.save(JSON.stringify(data))}catch{alert('Save failed. Please export a backup.')}
 let g=$('#garden');g.replaceChildren();data.classes.forEach((a,i)=>g.add(new Option(a.name,i)));g.add(new Option('+ New class','new'));g.value=data.g
 let farmer=$('#farmer');farmer.replaceChildren();c.students.forEach((a,i)=>farmer.add(new Option(a.name,i)));farmer.value=c.sel
 farmer.onchange=()=>{c.sel=+farmer.value;render()}
@@ -137,7 +139,7 @@ on('edit',()=>{modal(s.name);btn(body,'Rename',()=>ask('Student name',s.name,n=>
 if(s.undo)btn(body,'Undo last action',()=>{Object.assign(s,s.undo);delete s.undo;s.log.shift();sound('undo');render()})
 btn(body,'Delete student',()=>{if(confirm('Delete '+s.name+' and all their points?')){c.students.splice(c.sel,1);c.sel=0;render()}})
 for(let a of s.log||[]){let p=document.createElement('p');p.textContent=historyLabel(a.label)+' ('+a.delta+') · '+new Date(a.time).toLocaleString('en-US');body.append(p)}})
-on('settings',()=>{modal('Farm settings');btn(body,'🎁 Prize wheel settings',configure).className='yellow';btn(body,'New class',create);btn(body,'Rename class',()=>ask('Class name',c.name,n=>c.name=n))
+on('settings',()=>{modal('Farm settings');storage.controls(body,btn);btn(body,'🎁 Prize wheel settings',configure).className='yellow';btn(body,'New class',create);btn(body,'Rename class',()=>ask('Class name',c.name,n=>c.name=n))
 btn(body,'Export JSON backup',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)]));a.download='VuonDiem.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)})
 btn(body,'Import JSON as new classes',()=>{let input=document.createElement('input');input.type='file';input.accept='.json';input.onchange=async()=>{try{
 let raw=JSON.parse(await input.files[0].text()),list=(raw.classes||[raw.data||raw]).map(a=>({name:String(a.name||'Imported class'),sel:0,rules:rules(a.rules),students:a.students.map(b=>{if(typeof b.name!=='string'||!Number.isSafeInteger(b.points)||b.points<0)throw Error();if(b.farm){
@@ -148,7 +150,7 @@ if(!Array.isArray(plots)||plots.length>land.length||!Number.isInteger(at)||at<0|
 return {name:b.name,points:b.points,farm:b.farm,earned:Number.isSafeInteger(b.earned)?b.earned:b.points,log:Array.isArray(b.log)?b.log.filter(x=>Number.isSafeInteger(x?.delta)):[]}})}))
 if(!list.length)throw Error();data.g=data.classes.length;data.classes.push(...list);render()}catch{alert('Invalid file')}};input.click()})
 if(data.classes.length>1)btn(body,'Delete current class',()=>{if(confirm('Delete the entire class '+c.name+'?')){data.classes.splice(data.g,1);data.g=0;render()}})
-body.append('Data is saved in this browser. Export a backup before clearing browser data.')})
+if(!storage.online)body.append('Data is saved in this browser. Export a backup before clearing browser data.')})
 const defaultGifts=['Gummies','Cookies','Sticker','Lollipop','Rice crackers','Chocolate']
 function rules(list){
 if(list===undefined)return species.map(()=>({cost:5,gifts:[...defaultGifts]}))
@@ -220,7 +222,7 @@ let j=Math.floor(Math.random()*n),gift=gifts[j]
 let entry={label:species[i]+' · '+gift+' (−'+cost+' '+unit(i,cost)+')',delta:0,time:Date.now(),win:true}
 let previous=s.undo
 delete s.undo;f.stock[i]-=cost;(s.log??=[]).unshift(entry)
-try{localStorage.setItem(key,JSON.stringify(data))}catch{
+try{storage.save(JSON.stringify(data))}catch{
 s.undo=previous;s.log.shift();f.stock[i]+=cost;result.textContent='Save failed. No items were deducted.';return}
 back.disabled=spin.disabled=seed.disabled=$('#close').disabled=true
 dialog.oncancel=e=>e.preventDefault()
